@@ -221,5 +221,79 @@ export const projects = [
       finalOutcome: 'Delivered a complete studio brand kit and guideline documentation, enabling seamless asset creation across print and digital media.',
       reflection: 'True minimalism is not the absence of design, but the mastery of proportion, spacing, and typography.'
     }
+  },
+  {
+    id: '07',
+    slug: 'careloop',
+    name: 'Careloop',
+    category: 'Mobile App · Healthcare UI/UX',
+    year: '2026',
+    subtitle: 'Patient-centered healthcare app simplifying appointments, vitals & continuous care.',
+    description: 'An intuitive healthcare mobile experience designed to streamline patient-doctor communication, daily care tracking, medication schedules, and seamless medical follow-ups.',
+    coverImage: '/careloop-cover.png',
+    imageBg: 'from-[#051319] via-[#09232e] to-[#040d12]',
+    accentColor: '#14b8a6',
+    accentHex: '#EA5211',
+    layoutType: 'mobile-presentation',
+    client: 'Careloop Health',
+    role: 'Lead UI/UX Designer',
+    timeline: '3 Months (2026)',
+    tools: ['Figma', 'User Research', 'Design Systems', 'Prototyping'],
+    behanceUrl: 'https://www.behance.net/gallery/259016385/Careloop-Healthcare-App-UIUX-Case-Study',
+    caseStudy: {
+      overview: 'Careloop bridges the gap between patients and care providers by unifying appointment management, vital sign monitoring, and ongoing treatment guidance in a calm mobile interface.',
+      problem: 'Patients juggling recurring checkups and care plans often face fragmented medical portals, missed follow-ups, and overwhelming clinical interfaces.',
+      research: 'Interviewed patients and caregivers to map recurring friction points across appointment booking, prescription refills, and post-visit care tracking.',
+      insights: [
+        'Patients need a single timeline view connecting upcoming visits, medications, and doctor notes.',
+        'Clear visual hierarchy and calm color systems significantly reduce healthcare app anxiety.',
+        'Quick one-tap check-ins improve daily health adherence.'
+      ],
+      userJourney: 'Streamlined end-to-end care flow: Care Dashboard → Appointment & Vitals Sync → Doctor Follow-Up → Continuous Progress Loop.',
+      ideation: 'Explored modular care cards, readable typographic scales, and accessible high-contrast states for everyday health management.',
+      wireframes: 'Structured core patient flows across onboarding, care plans, vitals logging, and doctor messaging.',
+      visualDesign: 'Crafted a clean, calm healthcare visual language combining deep slate surfaces, reassuring teal accents, and scannable status indicators.',
+      prototype: 'Built an interactive Figma prototype validating appointment scheduling, care reminders, and daily health check-ins.',
+      usabilityTesting: 'Validated with users to ensure effortless task completion and clear comprehension of care instructions.',
+      finalOutcome: 'Published a full UI/UX case study on Behance detailing end-to-end research, flows, and high-fidelity mobile screens.',
+      reflection: 'Empathy-first healthcare design turns stressful medical routines into clear, supportive daily habits.'
+    }
+  },
+  {
+    id: '08',
+    slug: 'buildr',
+    name: 'Buildr',
+    category: 'UI/UX · Startup Exposure Platform',
+    year: '2026',
+    subtitle: 'Discovery & exposure platform connecting early-stage startups with investors and early adopters.',
+    description: 'A modern startup showcase and community platform helping founders present products, track traction, gain visibility, and connect directly with mentors, builders, and investors.',
+    coverImage: '/buildr-cover.jpg',
+    imageBg: 'from-[#09090c] via-[#141118] to-[#070709]',
+    accentColor: '#EA5211',
+    accentHex: '#EA5211',
+    layoutType: 'full-width',
+    client: 'Buildr Platform',
+    role: 'Lead UI/UX Designer',
+    timeline: '3 Months (2026)',
+    tools: ['Figma', 'Design Systems', 'Information Architecture', 'Prototyping'],
+    behanceUrl: 'https://www.behance.net/gallery/249506489/Buildr-Startup-Exposure-Platform',
+    caseStudy: {
+      overview: 'Buildr is a dedicated startup exposure platform crafted for early-stage founders to launch products, tell their story clearly, and attract early adopters and investors.',
+      problem: 'Early-stage startups struggle to stand out on noisy social feeds and lack a structured, high-signal space to showcase real traction and connect with the right audience.',
+      research: 'Spoke with student founders, indie makers, and early-stage investors to understand what signals matter most when evaluating new startups.',
+      insights: [
+        'Founders need structured pitch pages that highlight problem, traction, and live demos cleanly.',
+        'Investors and early adopters value curated discovery filters by stage, domain, and momentum.',
+        'Community upvotes and milestone updates create organic visibility for emerging teams.'
+      ],
+      userJourney: 'Designed a dual discovery flow: Startup Launch Page → Traction & Milestone Feed → Curated Explore Filters → Direct Founder Connect.',
+      ideation: 'Iterated on spotlight cards, founder profile architecture, and clean startup pitch layouts that maximize signal over noise.',
+      wireframes: 'Mapped responsive web flows for startup submission, discovery feeds, investor watchlists, and founder dashboards.',
+      visualDesign: 'Built a crisp editorial dark UI system accented with vibrant signal orange (#EA5211) to spotlight launches and momentum metrics.',
+      prototype: 'Interactive high-fidelity web prototype demonstrating startup discovery, filtering, and launch submission.',
+      usabilityTesting: 'Tested discovery and onboarding flows with early-stage builders to simplify startup listing and browsing.',
+      finalOutcome: 'Delivered a complete startup exposure platform UI/UX case study published on Behance.',
+      reflection: 'Great discovery platforms empower builders to let their product and progress speak for themselves.'
+    }
   }
 ]

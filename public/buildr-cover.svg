@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <defs>
+    <linearGradient id="bg-buildr" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#09090c" />
+      <stop offset="55%" stop-color="#141118" />
+      <stop offset="100%" stop-color="#070709" />
+    </linearGradient>
+    <radialGradient id="glow-buildr" cx="74%" cy="36%" r="48%">
+      <stop offset="0%" stop-color="#EA5211" stop-opacity="0.34" />
+      <stop offset="55%" stop-color="#f59e0b" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#09090c" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="panel-stroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fb923c" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.06" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#bg-buildr)" />
+  <rect width="1200" height="800" fill="url(#glow-buildr)" />
+
+  <!-- Subtle blueprint grid -->
+  <g stroke="#ffffff" stroke-opacity="0.045" stroke-width="1">
+    <line x1="120" y1="0" x2="120" y2="800" />
+    <line x1="480" y1="0" x2="480" y2="800" />
+    <line x1="840" y1="0" x2="840" y2="800" />
+    <line x1="1080" y1="0" x2="1080" y2="800" />
+    <line x1="0" y1="200" x2="1200" y2="200" />
+    <line x1="0" y1="400" x2="1200" y2="400" />
+    <line x1="0" y1="600" x2="1200" y2="600" />
+  </g>
+
+  <!-- Right Web Platform Mockup -->
+  <g transform="translate(615, 190)">
+    <rect x="0" y="0" width="490" height="420" rx="24" fill="#111116" fill-opacity="0.94" stroke="url(#panel-stroke)" stroke-width="2" />
+    <!-- Window bar -->
+    <circle cx="28" cy="28" r="5.5" fill="#ffffff" fill-opacity="0.2" />
+    <circle cx="48" cy="28" r="5.5" fill="#ffffff" fill-opacity="0.2" />
+    <circle cx="68" cy="28" r="5.5" fill="#ffffff" fill-opacity="0.2" />
+    <rect x="140" y="20" width="210" height="16" rx="8" fill="#ffffff" fill-opacity="0.06" />
+    <line x1="0" y1="54" x2="490" y2="54" stroke="#ffffff" stroke-opacity="0.08" />
+
+    <!-- Featured Startup Spotlight Card -->
+    <rect x="28" y="78" width="434" height="122" rx="16" fill="#18181f" stroke="#EA5211" stroke-opacity="0.32" />
+    <rect x="48" y="98" width="54" height="54" rx="14" fill="#EA5211" fill-opacity="0.22" stroke="#EA5211" stroke-opacity="0.6" />
+    <path d="M68 134 L75 114 L84 126 L79 134 Z" fill="#fb923c" />
+    <rect x="120" y="102" width="168" height="12" rx="6" fill="#ffffff" fill-opacity="0.88" />
+    <rect x="120" y="124" width="224" height="8" rx="4" fill="#a1a1aa" fill-opacity="0.5" />
+    <rect x="120" y="140" width="144" height="8" rx="4" fill="#a1a1aa" fill-opacity="0.32" />
+    <rect x="372" y="108" width="68" height="32" rx="16" fill="#EA5211" />
+    <rect x="390" y="120" width="32" height="8" rx="4" fill="#ffffff" />
+
+    <!-- Bottom 2-column startup traction cards -->
+    <rect x="28" y="220" width="208" height="168" rx="16" fill="#16161c" stroke="#ffffff" stroke-opacity="0.08" />
+    <rect x="48" y="242" width="84" height="9" rx="4.5" fill="#fb923c" fill-opacity="0.8" />
+    <rect x="48" y="264" width="150" height="8" rx="4" fill="#ffffff" fill-opacity="0.3" />
+    <path d="M48 352 L82 332 L116 340 L152 308 L194 286 L212 294" fill="none" stroke="#EA5211" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="194" cy="286" r="5" fill="#fb923c" />
+
+    <rect x="254" y="220" width="208" height="168" rx="16" fill="#16161c" stroke="#ffffff" stroke-opacity="0.08" />
+    <rect x="274" y="242" width="96" height="9" rx="4.5" fill="#ffffff" fill-opacity="0.75" />
+    <rect x="274" y="264" width="142" height="8" rx="4" fill="#ffffff" fill-opacity="0.28" />
+    <rect x="274" y="294" width="168" height="22" rx="8" fill="#ffffff" fill-opacity="0.06" />
+    <rect x="274" y="326" width="168" height="22" rx="8" fill="#EA5211" fill-opacity="0.16" />
+    <rect x="274" y="358" width="112" height="12" rx="6" fill="#ffffff" fill-opacity="0.14" />
+  </g>
+
+  <!-- Left Editorial Typography -->
+  <g font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif">
+    <rect x="96" y="218" width="256" height="34" rx="17" fill="#EA5211" fill-opacity="0.15" stroke="#EA5211" stroke-opacity="0.4" />
+    <circle cx="118" cy="235" r="4.5" fill="#EA5211" />
+    <text x="134" y="240" fill="#fdba74" font-size="13" font-weight="600" letter-spacing="2.4">STARTUP PLATFORM</text>
+
+    <text x="96" y="350" fill="#ffffff" font-size="88" font-weight="500" letter-spacing="-3">Buildr</text>
+    <text x="96" y="408" fill="#e4e4e7" font-size="28" font-weight="300" letter-spacing="-0.4">Startup Exposure Platform</text>
+    <text x="96" y="468" fill="#71717a" font-size="19" font-weight="400">Connecting early-stage founders</text>
+    <text x="96" y="498" fill="#71717a" font-size="19" font-weight="400">with investors &amp; early adopters.</text>
+
+    <text x="96" y="610" fill="#52525b" font-size="14" font-weight="500" letter-spacing="3">WEB PLATFORM  ·  UI/UX  ·  2026</text>
+  </g>
+</svg>

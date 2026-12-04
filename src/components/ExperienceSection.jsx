@@ -76,6 +76,20 @@ export default function ExperienceSection() {
         'Delivered high-fidelity mobile prototypes optimized for mobile touch interactions.'
       ],
       skills: ['Mobile UI/UX', 'Visual Identity', 'Typography', 'Prototyping'],
+    },
+    {
+      id: '06',
+      date: 'Sep 2026 – Oct 2026',
+      title: 'UI/UX Designer – NGO Project',
+      company: 'Saving Dreamz Foundation',
+      type: 'Field Engagement • Nagpur',
+      location: 'Nagpur',
+      summary: 'Conducted on-ground field research and designed & developed a web presence for Saving Dreamz Foundation to amplify their social impact.',
+      highlights: [
+        'Conducted field research to identify real NGO challenges and create practical, community-centered design solutions.',
+        'Designed and developed a website to boost the organization’s digital presence, outreach, and overall impact.'
+      ],
+      skills: ['Field Research', 'UI/UX Design', 'Web Design & Dev', 'Social Impact', 'User Research'],
     }
   ]
 

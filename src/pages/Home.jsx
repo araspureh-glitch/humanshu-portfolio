@@ -7,6 +7,8 @@ import CinematicHero from '../components/CinematicHero'
 import AboutIntroSection from '../components/AboutIntroSection'
 import ContactSection from '../components/ContactSection'
 import PhilosophySection from '../components/PhilosophySection'
+import FutureScopeSection from '../components/FutureScopeSection'
+import HomeWorkGallery from '../components/HomeWorkGallery'
 import Footer from '../components/Footer'
 import { InteractiveHoverLinks } from '../components/ui/interactive-hover-links'
 
@@ -36,8 +38,10 @@ function Home() {
           isPlaying={isPlaying}
         />
         <AboutIntroSection />
-        <InteractiveHoverLinks />
+        {/* <InteractiveHoverLinks /> */}
+        <HomeWorkGallery />
         <PhilosophySection />
+        <FutureScopeSection />
         <ContactSection />
       </main>
 

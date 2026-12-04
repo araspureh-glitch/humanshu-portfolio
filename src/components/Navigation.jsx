@@ -31,21 +31,27 @@ export default function Navigation({ introComplete = true, activeSection: active
       initial={{ y: -40, opacity: 0 }}
       animate={introComplete ? { y: 0, opacity: 1 } : { y: -40, opacity: 0 }}
       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-      className={`fixed top-0 left-0 right-0 z-40 w-full py-4 transition-all duration-500 ${
-        scrolled
-          ? theme === 'dark'
-            ? 'backdrop-blur-xl border-b border-white/[0.12] shadow-2xl'
-            : 'backdrop-blur-xl border-b border-black/[0.10] shadow-md'
-          : ''
-      }`}
-      style={{
-        background: scrolled
-          ? 'var(--bg-nav-scrolled)'
-          : theme === 'dark'
-            ? 'linear-gradient(to bottom, rgba(5,5,5,0.95), rgba(5,5,5,0.60), transparent)'
-            : 'linear-gradient(to bottom, rgba(248,247,244,0.95), rgba(248,247,244,0.60), transparent)',
-      }}
+      className="fixed top-0 left-0 right-0 z-40 w-full py-4 transition-all duration-500"
     >
+      {/* Feathered atmospheric gradient & soft blur backdrop */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 -bottom-6 -z-10 transition-opacity duration-500"
+        style={{
+          background:
+            theme === 'dark'
+              ? scrolled
+                ? 'radial-gradient(ellipse 65% 120% at 50% 0%, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.02) 45%, transparent 72%), linear-gradient(to bottom, rgba(5,5,5,0.96) 0%, rgba(5,5,5,0.82) 55%, rgba(5,5,5,0.35) 82%, transparent 100%)'
+                : 'radial-gradient(ellipse 60% 110% at 50% 0%, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.015) 45%, transparent 70%), linear-gradient(to bottom, rgba(5,5,5,0.92) 0%, rgba(5,5,5,0.68) 55%, rgba(5,5,5,0.22) 82%, transparent 100%)'
+              : scrolled
+                ? 'linear-gradient(to bottom, rgba(248,247,244,0.97) 0%, rgba(248,247,244,0.85) 55%, rgba(248,247,244,0.35) 82%, transparent 100%)'
+                : 'linear-gradient(to bottom, rgba(248,247,244,0.92) 0%, rgba(248,247,244,0.65) 55%, rgba(248,247,244,0.20) 82%, transparent 100%)',
+          backdropFilter: scrolled ? 'blur(14px)' : 'blur(8px)',
+          WebkitBackdropFilter: scrolled ? 'blur(14px)' : 'blur(8px)',
+          maskImage: 'linear-gradient(to bottom, black 58%, transparent 100%)',
+          WebkitMaskImage: 'linear-gradient(to bottom, black 58%, transparent 100%)',
+        }}
+      />
       <div className="relative max-w-7xl mx-auto px-6 sm:px-12 flex items-center justify-between font-mono uppercase" style={{ color: 'var(--text-nav)' }}>
         
         {/* Left: Signature HA. Monogram Logo */}

@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import CrtFisheyeHeroCanvas from './ui/CrtFisheyeHeroCanvas'
+import DvdScreensaverLayer from './ui/DvdScreensaverLayer'
 import { setHeroGlitchMuted } from '../utils/crtGlitchSound'
 
 export default function CinematicHero() {
@@ -21,7 +22,7 @@ export default function CinematicHero() {
           ========================================== */}
       <div className="absolute inset-0 w-full h-full z-0 overflow-hidden">
         <CrtFisheyeHeroCanvas
-          imageSrc="/camera-portrait.jpg"
+          imageSrc="/hero-clouds-bg.jpg"
           className="w-full h-full"
           distortionStrength={0.35}
           vignetteStrength={0.75}
@@ -29,7 +30,7 @@ export default function CinematicHero() {
           scanlineOpacity={0.18}
           interactionStrength={0.03}
           animationSpeed={1.0}
-          imageZoom={0.90}
+          imageZoom={0.95}
           enableGlitchAudio={!sfxMuted}
         />
 
@@ -49,6 +50,11 @@ export default function CinematicHero() {
         <div className="absolute inset-x-0 bottom-0 h-44 sm:h-64 bg-gradient-to-t from-[#050505] via-[#050505]/85 to-transparent pointer-events-none z-10" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(5,5,5,0.65)_75%,#050505_100%)] pointer-events-none z-10" />
       </div>
+
+      {/* ==========================================
+          1.5. DVD SCREENSAVER PORTRAIT LAYER (ABOVE BG, BEHIND HERO TEXT)
+          ========================================== */}
+      <DvdScreensaverLayer className="z-10" />
 
       {/* ==========================================
           2. HERO TYPOGRAPHY & METADATA CONTENT
