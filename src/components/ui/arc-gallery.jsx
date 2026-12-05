@@ -276,6 +276,7 @@ export function ArcGallery({
     let born = performance.now();
     const ptr = { x: 0, y: 0, tx: 0, ty: 0, on: 0, inside: false };
     let hovered = -1;
+    let lastSuppressed = false;
     const hits = [];
 
     const frame = (now) => {
@@ -361,6 +362,11 @@ export function ArcGallery({
         }
         ptr.on += (onGoal - ptr.on) * (1 - Math.exp(-dt * 9));
         dot.style.transform = `translate3d(${(W / 2 + ptr.x).toFixed(1)}px, ${(H / 2 + ptr.y).toFixed(1)}px, 0) translate(-50%, -50%) scale(${ptr.on.toFixed(3)})`;
+      }
+      const suppress = hovered >= 0 && !reduced;
+      if (suppress !== lastSuppressed) {
+        lastSuppressed = suppress;
+        window.dispatchEvent(new CustomEvent("cursor-suppress", { detail: suppress }));
       }
       el.style.cursor = hovered >= 0 && items[hovered].href ? "pointer" : "";
 
@@ -513,6 +519,9 @@ export function ArcGallery({
 
     return () => {
       disposed = true;
+      if (lastSuppressed) {
+        window.dispatchEvent(new CustomEvent("cursor-suppress", { detail: false }));
+      }
       pictures.forEach((img, i) => img.removeEventListener("load", loaders[i]));
       cancelAnimationFrame(raf);
       io.disconnect();

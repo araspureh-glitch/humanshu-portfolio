@@ -31,7 +31,9 @@ export default function WorkArcGallery() {
           image: project.coverImage,
           title: project.name,
           caption: project.subtitle,
-          href: project.behanceUrl || `/project/${project.slug}`,
+          href: project.useInternalCaseStudy
+            ? `/project/${project.slug}`
+            : project.behanceUrl || `/project/${project.slug}`,
         })),
     [],
   );

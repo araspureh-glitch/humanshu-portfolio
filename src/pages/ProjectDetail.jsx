@@ -6,6 +6,15 @@ import Navigation from '../components/Navigation'
 import ContactSection from '../components/ContactSection'
 import Footer from '../components/Footer'
 
+const FEATURED_COVERS = new Set([
+  '/flexstep-cover.png',
+  '/ecogrid-cover.png',
+  '/beheal-cover.jpg',
+  '/lynk-sweets-cover.png',
+  '/careloop-cover.png',
+  '/buildr-cover.jpg',
+])
+
 export default function ProjectDetail() {
   const { slug } = useParams()
   const navigate = useNavigate()
@@ -13,8 +22,11 @@ export default function ProjectDetail() {
   const projectIndex = projects.findIndex((p) => p.slug === slug || p.id === slug)
   const project = projects[projectIndex] || projects[0]
 
-  const prevProject = projects[(projectIndex - 1 + projects.length) % projects.length]
-  const nextProject = projects[(projectIndex + 1) % projects.length]
+  const visualProjects = projects.filter((p) => FEATURED_COVERS.has(p.coverImage))
+  const navPool = visualProjects.some((p) => p.slug === project.slug) ? visualProjects : projects
+  const navIdx = navPool.findIndex((p) => p.slug === project.slug)
+  const prevProject = navPool[(navIdx - 1 + navPool.length) % navPool.length]
+  const nextProject = navPool[(navIdx + 1) % navPool.length]
 
   const cs = project.caseStudy || {}
 
@@ -34,13 +46,40 @@ export default function ProjectDetail() {
             <span>Back to Work</span>
           </button>
           
-          <div className="flex items-center gap-3 font-sans text-xs font-medium text-neutral-400 uppercase tracking-[0.2em]">
+          <div className="flex items-center gap-4 font-sans text-xs font-medium text-neutral-400 uppercase tracking-[0.2em]">
+            {project.behanceUrl && (
+              <a
+                href={project.behanceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/10 text-[10px] text-neutral-200 hover:text-white transition-colors"
+              >
+                <span>Behance</span>
+                <span>↗</span>
+              </a>
+            )}
             <span className="text-[#EA5211] font-bold">CASE STUDY {project.id}</span>
             <span>/</span>
             <span>{project.year}</span>
           </div>
         </div>
 
+        {project.presentationImage ? (
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="w-full rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10 shadow-2xl bg-[#09090b]"
+          >
+            <img
+              src={project.presentationImage}
+              alt={`${project.name} Case Study Presentation`}
+              className="w-full h-auto block"
+              decoding="async"
+            />
+          </motion.div>
+        ) : (
+        <>
         {/* Project Main Hero Title */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
@@ -251,35 +290,120 @@ export default function ProjectDetail() {
             </section>
           )}
         </div>
+        </>
+        )}
 
-        {/* Prev / Next Case Study Navigation Footer */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-16 border-t border-white/10">
-          <Link
-            to={`/project/${prevProject.slug}`}
-            className="group p-8 rounded-3xl border border-white/10 bg-white/[0.02] hover:bg-white/[0.05] hover:border-white/20 transition-all flex flex-col justify-between space-y-4"
-          >
-            <span className="font-sans text-xs font-medium text-neutral-400 uppercase tracking-[0.2em] group-hover:text-white transition-colors">
-              ← Previous Project
-            </span>
-            <div>
-              <span className="font-sans text-xs text-[#EA5211] font-medium block mb-1">{prevProject.category}</span>
-              <h4 className="text-2xl font-light text-white font-sans">{prevProject.name}</h4>
-            </div>
-          </Link>
+        {/* Editorial Prev / Next Case Study Switcher */}
+        <section className="pt-16 space-y-5">
+          <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-neutral-500">
+            <span>Continue Exploring</span>
+            <Link
+              to="/work"
+              className="inline-flex items-center gap-1.5 text-neutral-400 hover:text-white transition-colors"
+            >
+              <span>All Work</span>
+              <span>↗</span>
+            </Link>
+          </div>
 
-          <Link
-            to={`/project/${nextProject.slug}`}
-            className="group p-8 rounded-3xl border border-white/10 bg-white/[0.02] hover:bg-white/[0.05] hover:border-white/20 transition-all flex flex-col justify-between space-y-4 sm:text-right"
-          >
-            <span className="font-sans text-xs font-medium text-neutral-400 uppercase tracking-[0.2em] group-hover:text-white transition-colors">
-              Next Project →
-            </span>
-            <div>
-              <span className="font-sans text-xs text-[#EA5211] font-medium block mb-1">{nextProject.category}</span>
-              <h4 className="text-2xl font-light text-white font-sans">{nextProject.name}</h4>
-            </div>
-          </Link>
-        </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 border-t border-b border-white/10 divide-y md:divide-y-0 md:divide-x divide-white/10">
+            {/* Previous Project */}
+            <Link
+              to={`/project/${prevProject.slug}`}
+              className="group relative overflow-hidden py-8 sm:py-10 md:pr-10 flex flex-col justify-between gap-6 transition-colors"
+            >
+              {FEATURED_COVERS.has(prevProject.coverImage) && (
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-20 transition-opacity duration-700"
+                >
+                  <img
+                    src={prevProject.coverImage}
+                    alt=""
+                    className="w-full h-full object-cover scale-105 group-hover:scale-100 transition-transform duration-700 blur-[2px]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-r from-[#050505] via-[#050505]/70 to-[#050505]" />
+                </div>
+              )}
+
+              <div className="relative z-10 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-neutral-500 group-hover:text-neutral-200 transition-colors">
+                <span className="inline-flex items-center gap-2">
+                  <span className="inline-block transition-transform duration-300 group-hover:-translate-x-1.5">←</span>
+                  <span>Previous</span>
+                </span>
+                <span>{prevProject.id}</span>
+              </div>
+
+              <div className="relative z-10 flex items-center gap-5">
+                {FEATURED_COVERS.has(prevProject.coverImage) && (
+                  <div className="w-24 h-16 sm:w-32 sm:h-20 shrink-0 overflow-hidden border border-white/10 bg-[#0c0c0e]">
+                    <img
+                      src={prevProject.coverImage}
+                      alt={prevProject.name}
+                      className="w-full h-full object-cover grayscale-[40%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500"
+                    />
+                  </div>
+                )}
+                <div className="min-w-0 space-y-1">
+                  <h4 className="text-2xl sm:text-3xl font-light tracking-[-0.02em] text-neutral-200 group-hover:text-white transition-colors truncate">
+                    {prevProject.name}
+                  </h4>
+                  <p className="text-xs font-light text-neutral-500 group-hover:text-neutral-300 transition-colors truncate">
+                    {prevProject.category} · {prevProject.year}
+                  </p>
+                </div>
+              </div>
+            </Link>
+
+            {/* Next Project */}
+            <Link
+              to={`/project/${nextProject.slug}`}
+              className="group relative overflow-hidden py-8 sm:py-10 md:pl-10 flex flex-col justify-between gap-6 transition-colors"
+            >
+              {FEATURED_COVERS.has(nextProject.coverImage) && (
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-20 transition-opacity duration-700"
+                >
+                  <img
+                    src={nextProject.coverImage}
+                    alt=""
+                    className="w-full h-full object-cover scale-105 group-hover:scale-100 transition-transform duration-700 blur-[2px]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-l from-[#050505] via-[#050505]/70 to-[#050505]" />
+                </div>
+              )}
+
+              <div className="relative z-10 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-neutral-500 group-hover:text-neutral-200 transition-colors">
+                <span>{nextProject.id}</span>
+                <span className="inline-flex items-center gap-2">
+                  <span>Next</span>
+                  <span className="inline-block transition-transform duration-300 group-hover:translate-x-1.5">→</span>
+                </span>
+              </div>
+
+              <div className="relative z-10 flex items-center justify-between md:justify-end gap-5">
+                <div className="min-w-0 space-y-1 md:text-right order-2 md:order-1">
+                  <h4 className="text-2xl sm:text-3xl font-light tracking-[-0.02em] text-neutral-200 group-hover:text-white transition-colors truncate">
+                    {nextProject.name}
+                  </h4>
+                  <p className="text-xs font-light text-neutral-500 group-hover:text-neutral-300 transition-colors truncate">
+                    {nextProject.category} · {nextProject.year}
+                  </p>
+                </div>
+                {FEATURED_COVERS.has(nextProject.coverImage) && (
+                  <div className="w-24 h-16 sm:w-32 sm:h-20 shrink-0 overflow-hidden border border-white/10 bg-[#0c0c0e] order-1 md:order-2">
+                    <img
+                      src={nextProject.coverImage}
+                      alt={nextProject.name}
+                      className="w-full h-full object-cover grayscale-[40%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500"
+                    />
+                  </div>
+                )}
+              </div>
+            </Link>
+          </div>
+        </section>
       </main>
 
       <ContactSection />

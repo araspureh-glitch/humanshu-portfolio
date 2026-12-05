@@ -10,13 +10,13 @@ const NAVIGATION = [
   ],
   [
     { label: "Contact", href: "/contact" },
-    { label: "Flex Step", href: "https://www.behance.net/gallery/227307379/Flexstep-Sneaker-E-Commerce-Website-UIUX-Case-Study" },
-    { label: "EcoGrid", href: "https://www.behance.net/gallery/241356631/Smart-Energy-Dashboard-UIUX-Case-Study" },
+    { label: "Careloop", href: "/project/careloop" },
+    { label: "Buildr", href: "/project/buildr" },
   ],
   [
-    { label: "BeHeal", href: "https://www.behance.net/gallery/227465197/BeHeal-Health-Tracking-App-UXUI-Case-Study" },
-    { label: "Careloop", href: "https://www.behance.net/gallery/259016385/Careloop-Healthcare-App-UIUX-Case-Study" },
-    { label: "Buildr", href: "https://www.behance.net/gallery/249506489/Buildr-Startup-Exposure-Platform" },
+    { label: "EcoGrid", href: "/project/ecogrid" },
+    { label: "BeHeal", href: "/project/beheal" },
+    { label: "Flex Step", href: "/project/flex-step" },
   ],
 ];
 

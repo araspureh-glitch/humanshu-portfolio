@@ -288,6 +288,7 @@ export function ArcGallery({ items, curve = 1, split = 1, parallax = 1, ratio = 
     let born = performance.now();
     const ptr = { x: 0, y: 0, tx: 0, ty: 0, on: 0, inside: false };
     let hovered = -1;
+    let lastSuppressed = false;
     // Where each panel was drawn last frame, so a tap can find what it landed on.
     const hits: { x: number; i: number }[] = [];
 
@@ -382,6 +383,11 @@ export function ArcGallery({ items, curve = 1, split = 1, parallax = 1, ratio = 
         if (Math.abs(ptr.tx - ptr.x) + Math.abs(ptr.ty - ptr.y) > 0.3 || Math.abs(onGoal - ptr.on) > 1e-3) cursorMoving = true;
         ptr.on += (onGoal - ptr.on) * (1 - Math.exp(-dt * 9));
         dot.style.transform = `translate3d(${(W / 2 + ptr.x).toFixed(1)}px, ${(H / 2 + ptr.y).toFixed(1)}px, 0) translate(-50%, -50%) scale(${ptr.on.toFixed(3)})`;
+      }
+      const suppress = hovered >= 0 && !reduced;
+      if (suppress !== lastSuppressed) {
+        lastSuppressed = suppress;
+        window.dispatchEvent(new CustomEvent("cursor-suppress", { detail: suppress }));
       }
       el.style.cursor = hovered >= 0 && items[hovered].href ? "pointer" : "";
 
@@ -528,6 +534,9 @@ export function ArcGallery({ items, curve = 1, split = 1, parallax = 1, ratio = 
     el.addEventListener("click", onClick);
     return () => {
       disposed = true;
+      if (lastSuppressed) {
+        window.dispatchEvent(new CustomEvent("cursor-suppress", { detail: false }));
+      }
       pictures.forEach((img, i) => img.removeEventListener("load", loaders[i]));
       cancelAnimationFrame(raf);
       io.disconnect();

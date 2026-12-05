@@ -24,7 +24,9 @@ export default function SelectedWorkSection() {
           alt: `${project.name} — ${project.category}`,
           title: project.name,
           meta: `${project.category} · ${project.year}`,
-          href: project.behanceUrl || `/project/${project.slug}`,
+          href: project.useInternalCaseStudy
+            ? `/project/${project.slug}`
+            : project.behanceUrl || `/project/${project.slug}`,
           slug: project.slug,
         })),
     [],
