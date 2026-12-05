@@ -52,10 +52,9 @@ export default function ProjectDetail() {
                 href={project.behanceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/10 text-[10px] text-neutral-200 hover:text-white transition-colors"
+                className="hidden sm:inline-flex items-center px-3.5 py-1.5 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/10 text-[10px] text-neutral-200 hover:text-white transition-colors"
               >
                 <span>Behance</span>
-                <span>↗</span>
               </a>
             )}
             <span className="text-[#EA5211] font-bold">CASE STUDY {project.id}</span>

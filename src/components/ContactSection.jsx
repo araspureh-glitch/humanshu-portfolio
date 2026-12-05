@@ -71,7 +71,6 @@ export default function ContactSection() {
               className="inline-flex items-center gap-2 px-6 py-4 rounded-full font-mono text-sm uppercase tracking-widest transition-all hover:opacity-80"
             >
               <span>Behance</span>
-              <span>↗</span>
             </a>
           </div>
         </div>
