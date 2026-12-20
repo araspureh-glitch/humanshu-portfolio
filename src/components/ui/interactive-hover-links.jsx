@@ -27,16 +27,9 @@ export const PORTFOLIO_PROJECT_LINKS = [
     external: false,
   },
   {
-    heading: "Lynk Sweets",
-    subheading: "Mobile App · Artisanal Pastry Marketplace",
-    imgSrc: "/skater-portrait.png",
-    href: "https://lynkfoods.com/",
-    external: true,
-  },
-  {
     heading: "Seed to Soul",
     subheading: "Mobile App · Plant Care & Mindful Habits",
-    imgSrc: "/hero.jpg",
+    imgSrc: "/seed-to-soul-cover.svg",
     href: "https://www.seedtosoul.co/",
     external: true,
   },

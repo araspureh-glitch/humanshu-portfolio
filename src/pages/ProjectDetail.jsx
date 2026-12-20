@@ -10,7 +10,7 @@ const FEATURED_COVERS = new Set([
   '/flexstep-cover.png',
   '/ecogrid-cover.png',
   '/beheal-cover.jpg',
-  '/lynk-sweets-cover.png',
+  '/seed-to-soul-cover.svg',
   '/careloop-cover.png',
   '/buildr-cover.jpg',
 ])

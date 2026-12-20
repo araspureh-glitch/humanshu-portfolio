@@ -7,7 +7,7 @@ const AVAILABLE_WORK_IMAGES = new Set([
   '/flexstep-cover.png',
   '/ecogrid-cover.png',
   '/beheal-cover.jpg',
-  '/lynk-sweets-cover.png',
+  '/seed-to-soul-cover.svg',
   '/careloop-cover.png',
   '/buildr-cover.jpg',
 ])
