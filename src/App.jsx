@@ -4,6 +4,7 @@ import Home from './pages/Home'
 import Work from './pages/Work'
 import ProjectDetail from './pages/ProjectDetail'
 import About from './pages/About'
+import Quizzes from './pages/Quizzes'
 import Contact from './pages/Contact'
 import DvdScreensaver from './pages/DvdScreensaver'
 import { AudioProvider } from './components/BackgroundAudio'
@@ -46,6 +47,7 @@ function App() {
             <Route path="/work" element={<Work />} />
             <Route path="/project/:slug" element={<ProjectDetail />} />
             <Route path="/about" element={<About />} />
+            <Route path="/quizzes" element={<Quizzes />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/dvd" element={<DvdScreensaver />} />
           </Routes>

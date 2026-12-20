@@ -23,6 +23,7 @@ export default function Navigation({ introComplete = true, activeSection: active
     { name: 'Home', id: 'home', path: '/' },
     { name: 'Work', id: 'work', path: '/work' },
     { name: 'About', id: 'about', path: '/about' },
+    { name: 'Quizzes', id: 'quizzes', path: '/quizzes' },
     { name: 'Contact', id: 'contact', path: '/contact' },
   ]
 

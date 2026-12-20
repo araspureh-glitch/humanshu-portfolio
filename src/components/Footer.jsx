@@ -7,6 +7,7 @@ const NAVIGATION = [
     { label: "Home", href: "/" },
     { label: "Work", href: "/work" },
     { label: "About", href: "/about" },
+    { label: "Quizzes", href: "/quizzes" },
   ],
   [
     { label: "Contact", href: "/contact" },

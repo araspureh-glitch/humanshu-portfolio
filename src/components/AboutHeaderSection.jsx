@@ -26,10 +26,7 @@ export default function AboutHeaderSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
           {/* Top Left: Resume + Editorial Headline */}
           <div className="lg:col-span-5 space-y-5">
-            <div className="flex items-center justify-between sm:justify-start sm:gap-6">
-              <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-neutral-500">
-                REEL 01 · ARCHIVE
-              </span>
+            <div className="flex items-center">
               <a
                 href="/Humanshu-Araspure-Resume.pdf"
                 download="Humanshu-Araspure-Resume.pdf"
